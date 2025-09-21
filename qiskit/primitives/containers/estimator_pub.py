@@ -71,6 +71,9 @@ class EstimatorPub(ShapedMixin):
         self._parameter_values = parameter_values or BindingsArray()
         self._precision = precision
 
+
+        self._parameter_values = parameter_values.reshape(parameter_values.size, 1)
+
         # for ShapedMixin
         try:
             # _shape has to be defined to properly be Shaped, so we can't put it in validation
